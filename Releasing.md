@@ -32,7 +32,6 @@ Todo: turn this into a script in `admin-tools`
     $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
     $ pyenv local 3.7.9
     $ pip install -e git://github.com/mathics3/mathics-pygments.git#egg=mathics-pygments
-    $ (cd /tmp/gittest/src/mathics-pygments/ && make)
     $ python -m mathics_pygments.generate.rl_inputrc inputrc-no-unicode
     $ pip uninstall mathics-pygments
     $ popd
@@ -54,7 +53,6 @@ Todo: turn this into a script in `admin-tools`
     $ git pull # to pull down new tag
     $ pushd /tmp/gittest
     $ pip install -e git://github.com/mathics3/mathics-pygments.git@${__version__}#egg=mathics-pygments
-    $ (cd /tmp/gittest/src/mathics-pygments/ && make)
     $ python -m mathics_pygments.generate.rl_inputrc inputrc-no-unicode
     $ pip uninstall mathics-pygments
     $ popd
