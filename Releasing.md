@@ -1,1 +1,74 @@
-Welcome to the mathics-pygments wiki!
+# Get latest sources:
+
+    $ git pull
+
+# Change version in mathics/version.py
+
+Update `__version__` in `mathics_pygments/version.py`.
+
+
+    $ source mathics_pygments/version.py # to set in POSIX shell
+    $ echo $__version__
+    $ git commit -m"Get ready for release $__version__" .
+
+
+# Update Changes
+
+    $ make ChangeLog
+
+Update `CHANGES.rst` from `ChangeLog`.
+
+
+    $ make check
+    $ git commit --amend .
+    $ git push   # get CI testing going early
+
+http://rst.ninjs.org/ can be used for checking the RsT.
+
+# Check package from github
+
+Todo: turn this into a script in `admin-tools`
+
+    $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
+    $ pyenv local 3.7.9
+    $ pip install -e git://github.com/mathics3/mathics-scanner.git#egg=mathics-scanner
+    $ (cd /tmp/gittest/src/mathics-scanner/ && make)
+    $ python -m mathics_pygments.generate.rl_inputrc inputrc-no-unicode
+    $ pip uninstall mathics-scanner
+    $ popd
+
+# Make packages and check
+
+    $ ./admin-tools/check-versions.sh
+    $ ./admin-tools/make-dist.sh
+    $ twine check dist/Mathics_Pygments-$__version__*
+
+# Release on Github
+
+Goto https://github.com/mathics3/mathics-scanner/releases/new
+
+Now check the *tagged* release. (Checking the untagged release was previously done).
+
+Todo: turn this into a script in `admin-tools`
+
+    $ git pull # to pull down new tag
+    $ pushd /tmp/gittest
+    $ pip install -e git://github.com/mathics3/mathics-scanner.git@${__version__}#egg=mathics-scanner
+    $ (cd /tmp/gittest/src/mathics-scanner/ && make)
+    $ python -m mathics_pygments.generate.rl_inputrc inputrc-no-unicode
+    $ pip uninstall mathics-scanner
+    $ popd
+
+# Upload the release to PyPI
+
+Upload it to PyPI with twine
+```bash
+$ twine upload dist/Mathics_Pygments-${__version__}*
+```
+
+Move uploaded versions to `dist/uploaded`.
+
+# Post-Release
+
+* Update docker setup
+* Update `__version__` to `NEXT_VERSION.dev0`
