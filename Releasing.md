@@ -41,7 +41,7 @@ Todo: turn this into a script in `admin-tools`
 
     $ ./admin-tools/check-versions.sh
     $ ./admin-tools/make-dist.sh
-    $ twine check dist/Mathics_Pygments-$__version__*
+    $ twine check dist/mathics_pygments-$__version__*
 
 # Release on Github
 
@@ -63,7 +63,7 @@ Todo: turn this into a script in `admin-tools`
 
 Upload it to PyPI with twine
 ```bash
-$ twine upload dist/Mathics_Pygments-${__version__}*
+$ twine upload dist/mathics_pygments-${__version__}*
 ```
 
 Move uploaded versions to `dist/uploaded`.
