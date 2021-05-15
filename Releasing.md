@@ -9,43 +9,83 @@ Update `__version__` in `mathics_pygments/version.py`.
 
     $ source mathics_pygments/version.py # to set in POSIX shell
     $ echo $__version__
+
+
+# Make release branch:
+
+    $ git checkout -b release-$__version__
     $ git commit -m"Get ready for release $__version__" .
 
 
 # Update Changes
 
     $ make ChangeLog
+    $ head -n 2200 ChangeLog | codespell -
+
+If ChangeLog has spelling typos, make the corrections and:
+
+    $ mv -v ChangeLog ChangeLog-spell-corrected
+    $ cp -vp ChangeLog.orig ChangeLog
+    $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
+
+If the diff looks like it captures the corrections::
+
+    $ diff -u ChangeLog ChangeLog.spell-corrected > ChangeLog-spell-corrected.diff
+    $ make ChangeLog
+    $ diff -u ChangeLog ChangeLog-spell-corrected
+
+If the diff looks like it captures the corrections:
+
+    $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
+	$ make ChangeLog
+
+And see that everything patches fine.
+
 
 Update `CHANGES.rst` from `ChangeLog`.
 
 
     $ make check
     $ git commit --amend .
-    $ git push   # get CI testing going early
 
 http://rst.ninjs.org/ can be used for checking the RsT.
+
+# Create GitHub PR and check CI on github.
+
+Create a GitHub pull request. After CI finishes, and PR merged:
+
+    $ git checkout master
+    $ git pull origin HEAD
 
 # Check package from github
 
 Todo: turn this into a script in `admin-tools`
 
     $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-    $ pyenv local 3.7.9
-    $ pip install -e git://github.com/mathics3/mathics-pygments.git#egg=mathics-pygments
-    $ cd src/mathics-pygments
+    $ pyenv local 3.13.5
+    $ pip install -e git+https://github.com/Mathics3/Mathics3-pygments.git#egg=Mathics3_pygments
+    $ cd src/mathics3-pygments
     $ make test
-    $ pip uninstall mathics-pygments
+    $ pip uninstall Mathics3-pygments
     $ popd
 
 # Make packages and check
 
     $ ./admin-tools/check-versions.sh
     $ ./admin-tools/make-dist.sh
-    $ twine check dist/mathics_pygments-$__version__*
+	$ tar -tf dist/mathics3_pygments-$__version__tar.gz
+    $ twine check dist/mathics3_pygments-$__version__*
+
+Try out the tar or the wheel in a separate Python version
+
+    $ cd dist
+    $ pyenv local *not_currenv_python*
+	$ pip install dist/mathics3_pygments-$__version__tar.gz
+	$ cd ..
 
 # Release on Github
 
-Goto https://github.com/mathics3/mathics-pygments/releases/new
+Goto https://github.com/Mathics3/Mathics3-pygments/releases/new
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
 
@@ -53,8 +93,9 @@ Todo: turn this into a script in `admin-tools`
 
     $ git pull # to pull down new tag
     $ pushd /tmp/gittest
-    $ pip install -e git://github.com/mathics3/mathics-pygments.git@${__version__}#egg=mathics-pygments
-    $ python -m mathics_pygments.generate.rl_inputrc inputrc-no-unicode
+    $ pip install -e git://github.com/Mathics3/Mathics-pygments.git@${__version__}#egg=mathics-pygments
+    $ cd src/mathics-pygments
+    $ make test
     $ pip uninstall mathics-pygments
     $ popd
 
