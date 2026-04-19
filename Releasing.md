@@ -57,7 +57,7 @@ Create a GitHub pull request. After CI finishes, and PR merged:
     $ git checkout master
     $ git pull origin HEAD
 
-# Check package from github
+# Check package from GitHub
 
 Todo: turn this into a script in `admin-tools`
 
@@ -80,10 +80,10 @@ Try out the tar or the wheel in a separate Python version
 
     $ cd dist
     $ pyenv local *not_currenv_python*
-	$ pip install dist/mathics3_pygments-$__version__tar.gz
+	$ pip install dist/mathics3_pygments-${__version__}-py3-none-any.whl
 	$ cd ..
 
-# Release on Github
+# Release on GitHub
 
 Goto https://github.com/Mathics3/Mathics3-pygments/releases/new
 
@@ -93,17 +93,17 @@ Todo: turn this into a script in `admin-tools`
 
     $ git pull # to pull down new tag
     $ pushd /tmp/gittest
-    $ pip install -e git://github.com/Mathics3/Mathics-pygments.git@${__version__}#egg=mathics-pygments
-    $ cd src/mathics-pygments
+    $ pip install -e git+https://github.com/Mathics3/Mathics-pygments.git@${__version__}#egg=mathics3-pygments
+    $ cd src/mathics3-pygments
     $ make test
-    $ pip uninstall mathics-pygments
+    $ pip uninstall mathics3-pygments
     $ popd
 
 # Upload the release to PyPI
 
 Upload it to PyPI with twine
 ```bash
-$ twine upload dist/mathics_pygments-${__version__}*
+$ twine upload dist/mathics3_pygments-${__version__}*
 ```
 
 Move uploaded versions to `dist/uploaded`.
